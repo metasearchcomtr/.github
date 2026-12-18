@@ -26,19 +26,19 @@ We build practical, zero-dependency developer tools and source-backed technical 
 
 ### 🔍 Travel AI Search (GEO/AEO) Readiness (`@metasearch/ai-readiness`)
 
-A zero-dependency CLI and Node.js SDK that audits hotel, OTA, airline and travel websites across **25 verifiable technical signals** (AI crawler &amp; WAF access, Travel JSON-LD, SSR readability, `llms.txt`, MCP discovery, technical AEO).
+A zero-dependency CLI and Node.js SDK that audits hotel, OTA, airline and travel websites across **25 verifiable technical signals** with a **v2.0 dual-score model** (AI crawler &amp; WAF access, vertical-aware Travel JSON-LD, SSR readability, `llms.txt`, MCP discovery, technical AEO) and **SARIF 2.1.0** CI output.
 
 ```bash
-npx @metasearch/ai-readiness https://example-hotel.com --min-score 75
+npx @metasearch/ai-readiness https://example-hotel.com --vertical hotel --min-score 75
 ```
 
 [GitHub](https://github.com/metasearchcomtr/ai-readiness) ·
 [npm](https://www.npmjs.com/package/@metasearch/ai-readiness) ·
 [Live Web Scanner](https://metasearch.com.tr/en/tools/travel-ai-readiness-checker)
 
-### 🤖 metasearch MCP (`tr.com.metasearch/metasearch-mcp`)
+### 🤖 metasearch MCP (`tr.com.metasearch/metasearch-mcp`, v1.5.0)
 
-A public remote Streamable HTTP MCP server (**16 tools**) for hotel/travel feed validation, normalization, platform requirement comparison, 25-signal Travel AI readiness audits and bilingual travel-distribution docs/glossary lookup.
+A public remote Streamable HTTP MCP server (**21 tools**, 5 prompts, interactive **MCP Apps** UI cards, bundled `travel-ai-geo-audit` skill and Claude/ChatGPT plugin packaging) for hotel/travel feed validation (inline &amp; up to 2 MB remote URL), diff/mapping, 25-signal Travel AI v2.0 readiness audits, JSON-LD/`llms.txt` generation and bilingual travel-distribution docs/glossary lookup.
 
 ```text
 https://metasearch.com.tr/mcp
@@ -54,7 +54,7 @@ claude mcp add --transport http metasearch https://metasearch.com.tr/mcp
 
 ### 🏨 Hotel Feed Validator (`@metasearch/feed-validator`)
 
-A CLI and Node.js SDK for validating and comparing static hotel feeds across Google Hotel Center, Wego, trivago, Meta, Criteo and canonical hotel master data.
+A CLI, Node.js SDK and reusable GitHub Action (`metasearchcomtr/feed-validator`) for validating, diffing and comparing static hotel feeds (up to 20 MB locally) across Google Hotel Center, Wego, trivago, Meta (2027 published contract), Criteo and canonical hotel master data — with SSRF-protected URL loading and SARIF 2.1.0 CI output.
 
 ```bash
 npx @metasearch/feed-validator validate hotels.csv --target google-hotel-center
